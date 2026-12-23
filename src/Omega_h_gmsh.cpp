@@ -215,6 +215,16 @@ static void read_internal_entities_section(Mesh& mesh, Real format,
         Int points_tag;
         read(stream, points_tag, is_binary, needs_swapping);
       }
+      if (format >= 4.2) {
+        // MSH 4.2 lists the embedded entities as (dim, tag) pairs
+        Int num_embedded;
+        read(stream, num_embedded, is_binary, needs_swapping);
+        while (num_embedded-- > 0) {
+          Int embedded_dim, embedded_tag;
+          read(stream, embedded_dim, is_binary, needs_swapping);
+          read(stream, embedded_tag, is_binary, needs_swapping);
+        }
+      }
     }
   }
 }
